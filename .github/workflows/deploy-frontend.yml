@@ -42,6 +42,8 @@ jobs:
           # Public URL of the deployed backend, e.g. https://api.example.com/api/v1
           # Set it in Settings -> Secrets and variables -> Actions -> Variables
           VITE_API_URL: ${{ vars.VITE_API_URL }}
+          # Пока VITE_API_URL не задан, собираем демо-версию с мок-API (любой логин/пароль)
+          VITE_MOCK: ${{ vars.VITE_API_URL == '' }}
         run: npm run build
 
       - name: Add Swagger UI and SPA fallback

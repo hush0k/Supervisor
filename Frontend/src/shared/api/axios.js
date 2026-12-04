@@ -1,9 +1,12 @@
 import axios from 'axios'
+import { mockAdapter } from './mock'
 
 const API_URL = import.meta.env.VITE_API_URL || '/api/v1'
 
 const axiosInstance = axios.create({
     baseURL: API_URL,
+    // Демо-режим без бэкенда: VITE_MOCK=true
+    ...(import.meta.env.VITE_MOCK === 'true' ? { adapter: mockAdapter } : {}),
     headers: {
         'Content-Type': 'application/json',
     }
