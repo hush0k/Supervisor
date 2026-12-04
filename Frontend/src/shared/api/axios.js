@@ -31,7 +31,7 @@ axiosInstance.interceptors.response.use(
             const refreshToken = localStorage.getItem('refresh_token')
             if (refreshToken) {
                 try {
-                    const { data } = await axios.post(`/api/v1/auth/refresh`, {
+                    const { data } = await axios.post(`${API_URL}/auth/refresh`, {
                         refresh_token: refreshToken,
                     })
 

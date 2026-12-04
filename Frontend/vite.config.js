@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 
 export default defineConfig({
+    // For GitHub Pages the app is served from /Supervisor/ (set via VITE_BASE in CI)
+    base: process.env.VITE_BASE || '/',
     plugins: [react()],
     resolve: {
         alias: {
